@@ -37,4 +37,11 @@
     <control>keyboard</control>
     <control>touch</control>
   </supports>
+  <releases>
+    <release version="0.1.0" date="2026-12-07">
+      <description>
+        <p>First release of the GTK 4 and libadwaita port.</p>
+      </description>
+    </release>
+  </releases>
 </component>
