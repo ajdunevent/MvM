@@ -1,0 +1,56 @@
+{
+    "app-id": "net.dunevent.MachinesVsMachines",
+    "runtime": "org.gnome.Platform",
+    "runtime-version": "51",
+    "sdk": "org.gnome.Sdk",
+    "sdk-extensions": [
+        "org.freedesktop.Sdk.Extension.rust-stable"
+    ],
+    "command": "machines-vs-machines",
+    "finish-args": [
+        "--share=ipc",
+        "--socket=wayland",
+        "--socket=fallback-x11",
+        "--socket=pulseaudio",
+        "--device=dri"
+    ],
+    "build-options": {
+        "append-path": "/usr/lib/sdk/rust-stable/bin"
+    },
+    "modules": [
+        {
+            "name": "machines-vs-machines",
+            "buildsystem": "simple",
+            "build-options": {
+                "build-args": [
+                    "--share=network"
+                ],
+                "env": {
+                    "CARGO_HOME": "/run/build/machines-vs-machines/cargo"
+                }
+            },
+            "build-commands": [
+                "cargo build --release --locked",
+                "install -Dm755 target/release/machines-vs-machines /app/bin/machines-vs-machines",
+                "mkdir -p /app/share/machines-vs-machines",
+                "cp -r data/game/. /app/share/machines-vs-machines/",
+                "install -Dm644 data/net.dunevent.MachinesVsMachines.desktop /app/share/applications/net.dunevent.MachinesVsMachines.desktop",
+                "install -Dm644 data/net.dunevent.MachinesVsMachines.metainfo.xml /app/share/metainfo/net.dunevent.MachinesVsMachines.metainfo.xml",
+                "install -Dm644 data/icons/hicolor/scalable/apps/net.dunevent.MachinesVsMachines.svg /app/share/icons/hicolor/scalable/apps/net.dunevent.MachinesVsMachines.svg"
+            ],
+            "sources": [
+                {
+                    "type": "dir",
+                    "path": "..",
+                    "skip": [
+                        "target",
+                        ".flatpak",
+                        ".flatpak-builder",
+                        ".git",
+                        "dist"
+                    ]
+                }
+            ]
+        }
+    ]
+}

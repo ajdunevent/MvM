@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Machines vs Machines
+Comment=Defend your heart against waves of robots
+Exec=machines-vs-machines
+Icon=net.dunevent.MachinesVsMachines
+Terminal=false
+Type=Application
+Categories=Game;StrategyGame;GTK;
+Keywords=tower defense;robots;strategy;
+StartupNotify=true
+DBusActivatable=false
+X-Purism-FormFactor=Workstation;Mobile;
