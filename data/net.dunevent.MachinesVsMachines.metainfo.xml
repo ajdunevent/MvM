@@ -38,6 +38,11 @@
     <control>touch</control>
   </supports>
   <releases>
+    <release version="0.1.1" date="2026-12-07">
+      <description>
+        <p>Use towers to save us from the robot invasion!</p>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-12-07">
       <description>
         <p>First release of the GTK 4 and libadwaita port.</p>
