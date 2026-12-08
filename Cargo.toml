@@ -1,10 +1,10 @@
 [package]
 name = "machines-vs-machines"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 authors = ["Machines vs Machines Contributors"]
 license = "GPL-3.0-only"
-description = "Defend your heart against waves of robots"
+description = "Use towers to save us from the robot invasion!"
 
 [dependencies]
 adw = { version = "0.9.2", package = "libadwaita", features = ["v1_5"] }

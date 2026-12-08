@@ -4,7 +4,7 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-only</project_license>
   <name>Machines vs Machines</name>
-  <summary>Defend your heart against waves of robots</summary>
+  <summary>Use towers to save us from the robot invasion!</summary>
   <developer id="net.dunevent">
     <name>Machines vs Machines Contributors</name>
   </developer>
@@ -38,6 +38,11 @@
     <control>touch</control>
   </supports>
   <releases>
+    <release version="0.1.2" date="2026-12-07">
+      <description>
+        <p>New app summary.</p>
+      </description>
+    </release>
     <release version="0.1.1" date="2026-12-07">
       <description>
         <p>Use towers to save us from the robot invasion!</p>
