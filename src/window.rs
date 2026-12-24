@@ -2460,17 +2460,22 @@ impl Window {
 
     fn open_info(self: &Rc<Self>) {
         let (outer, inner) = self.modal("info", None, true);
-        let column = gtk::Box::new(
-            gtk::Orientation::Vertical,
-            (self.metrics.get().height / 30.0) as i32,
-        );
-        column.set_halign(gtk::Align::Center);
-        column.set_valign(gtk::Align::Center);
-        for (icon, text, which) in [
+        let h = self.metrics.get().height;
+        let portrait = self.overlay.width() < self.overlay.height();
+        let grid = gtk::Grid::new();
+        grid.set_row_spacing((h / 30.0) as u32);
+        grid.set_column_spacing((h / 10.0) as u32);
+        grid.set_halign(gtk::Align::Center);
+        grid.set_valign(gtk::Align::Center);
+        for (i, (icon, text, which)) in [
             ("ui/tower-info.png", "How to play", 0),
             ("ui/credits.png", "Credits", 1),
+            ("ui/donate.png", "Donate", 3),
             ("ui/license.png", "License", 2),
-        ] {
+        ]
+        .into_iter()
+        .enumerate()
+        {
             let b = self.list_item(icon, text);
             let weak = Rc::downgrade(self);
             b.connect_clicked(move |_| {
@@ -2478,12 +2483,18 @@ impl Window {
                 match which {
                     0 => w.open_tutorial(None),
                     1 => w.open_text("Credits", &w.credits()),
+                    3 => gtk::UriLauncher::new("https://dunevent.net/donate").launch(
+                        Some(&w.window),
+                        gio::Cancellable::NONE,
+                        |_| {},
+                    ),
                     _ => w.open_text("License", LICENSE),
                 }
             });
-            column.append(&b);
+            let (col, row) = if portrait { (0, i) } else { (i % 2, i / 2) };
+            grid.attach(&b, col as i32, row as i32, 1, 1);
         }
-        inner.add_overlay(&column);
+        inner.add_overlay(&grid);
         let close = ui::push_button("Close", "grey");
         close.set_halign(gtk::Align::End);
         close.set_valign(gtk::Align::End);
@@ -2501,7 +2512,7 @@ impl Window {
     fn credits(&self) -> String {
         let copyright = self.pack.copyright.replace("<br>", "\n");
         format!(
-            "<b>Game development</b>\n<b>Development:</b> Michael Zanetti\n<b>Design/Artwork:</b> Michał Prędotka\n\n<b>GTK version</b>\nMachines vs Machines Contributors\n\n<b>Level packs</b>\n<b>{}</b>\n{}",
+            "<b>Game development</b>\n<b>Development:</b> Michael Zanetti\n<b>Design/Artwork:</b> Michał Prędotka\n\n<b>GTK version</b>\n© 2026 Machines vs Machines contributors\n\n<b>Level packs</b>\n<b>{}</b>\n{}",
             glib::markup_escape_text(&self.pack.name),
             glib::markup_escape_text(&copyright)
         )

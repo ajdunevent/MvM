@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <defs>
+    <mask id="cut">
+      <rect width="40" height="40" fill="#fff"/>
+      <rect x="14" y="13" width="9" height="2.2" rx="1.1" fill="#000"/>
+      <circle cx="28.5" cy="19.5" r="1.4" fill="#000"/>
+      <circle cx="35" cy="23.3" r="0.8" fill="#000"/>
+    </mask>
+  </defs>
+  <g transform="translate(20 21) scale(0.84) translate(-20 -21)">
+  <circle cx="18.5" cy="6.5" r="3.6" fill="#333333"/>
+  <g fill="#333333" mask="url(#cut)">
+    <ellipse cx="19" cy="23" rx="14" ry="10.5"/>
+    <path d="M 24 15 L 27.5 9.5 L 30 17 Z"/>
+    <rect x="30" y="19" width="7" height="8.5" rx="2.5"/>
+    <rect x="10" y="29" width="4.5" height="7" rx="1.5"/>
+    <rect x="23" y="29" width="4.5" height="7" rx="1.5"/>
+  </g>
+  <path d="M 5.5 21 C 3 20 2.5 17 4.5 16.5" fill="none" stroke="#333333" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+</svg>

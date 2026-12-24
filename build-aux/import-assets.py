@@ -71,7 +71,7 @@ ours = pathlib.Path(__file__).resolve().parent / 'tutorial'
 for i in range(1, 7):
     name = f'tutorial-{i}.svg'
     svg(ours / name if (ours / name).exists() else gfx / name, out / f'tutorial/tutorial-{i}.png', 2048)
-for i in ('close-button', 'close-button-pushed', 'restore-button', 'restore-button-pushed',
+for i in ('donate', 'close-button', 'close-button-pushed', 'restore-button', 'restore-button-pushed',
           'unfullscreen-button', 'unfullscreen-button-pushed'):
     svg(pathlib.Path(__file__).resolve().parent / f'ui/{i}.svg', out / f'ui/{i}.png', 256)
 shutil.copy(gfx / 'notification@30.png', out / 'ui/notification.png')
