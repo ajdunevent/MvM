@@ -64,21 +64,13 @@ cargo test
 
 `cargo test` checks that the level pack loads, that an undefended level is lost and a defended one is won, and that every sound decodes.
 
+## Feedback and support
+
+Bugs and ideas are welcome in the [issue tracker](https://dev.dunevent.net/aj/MvM/issues). If you would like to support the work, [donations](https://dunevent.net/donate) are appreciated.
+
 ## AI Disclaimer
 
 This project has relied extensively on AI-assisted development, primarily Anthropic's Claude (various models), under human direction and manual testing.
-
-### Contribution Profile
-
-```
-Phase                    Human █                  ░ AI
-───────────────────────────────────────────────────────
-Requirements & Scope      100% ████████████████████  0%
-Architecture & Design      60% ████████████░░░░░░░░ 40%
-Implementation             10% ██░░░░░░░░░░░░░░░░░░ 90%
-Testing                    80% ████████████████░░░░ 20%
-Documentation              20% ████░░░░░░░░░░░░░░░░ 80%
-```
 
 ## License
 
